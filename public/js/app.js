@@ -1,14 +1,16 @@
 // ===== TechStore SPA JavaScript =====
 
-// const API_BASE = window.location.port === "3000" || window.location.port === "" && window.location.hostname === "localhost" ? "" : "http://localhost:3000";
-const API_BASE = "";
+const API_BASE =
+  window.location.hostname === "localhost"
+    ? "http://localhost:3000"
+    : "";
 
 const API = {
   async request(url, options = {}) {
     try {
       const isFormData = options.body instanceof FormData;
       const headers = isFormData ? {} : { "Content-Type": "application/json" };
-      
+
       const res = await fetch(API_BASE + url, {
         headers,
         credentials: "include",
@@ -84,7 +86,7 @@ function updateNavAuth() {
     userMenu.style.display = "flex";
     const uname = document.getElementById("userName");
     if (uname) uname.textContent = state.user.name.split(" ")[0];
-    
+
     const avatarContainer = document.getElementById("navAvatarContainer");
     if (avatarContainer) {
       if (state.user.avatar) {
@@ -367,20 +369,20 @@ async function renderHome() {
         <p style="color:var(--text-muted);max-width:600px;margin:0 auto 3rem;line-height:1.8">We deliver the best tech products with unmatched quality and service.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.5rem">
           ${[
-            "Free Shipping over $100|truck|Orders over $100 ship free",
-            "30-Day Returns|refresh|Hassle-free return policy",
-            "Secure Payments|shield|256-bit SSL encryption",
-            "24/7 Support|headphones|Expert help anytime",
-          ]
-            .map((f) => {
-              const [title, icon, desc] = f.split("|");
-              return `<div class="stat-card" style="text-align:center">
+      "Free Shipping over $100|truck|Orders over $100 ship free",
+      "30-Day Returns|refresh|Hassle-free return policy",
+      "Secure Payments|shield|256-bit SSL encryption",
+      "24/7 Support|headphones|Expert help anytime",
+    ]
+      .map((f) => {
+        const [title, icon, desc] = f.split("|");
+        return `<div class="stat-card" style="text-align:center">
               <div class="category-icon" style="margin:0 auto 1rem">${getSVG(icon)}</div>
               <h3 style="font-weight:700;margin-bottom:0.5rem">${title}</h3>
               <p style="font-size:0.85rem;color:var(--text-muted)">${desc}</p>
             </div>`;
-            })
-            .join("")}
+      })
+      .join("")}
         </div>
       </div>
     </section>
@@ -485,14 +487,14 @@ async function renderProductsPage() {
                   ${getSVG("grid")} All Products
                 </button>
                 ${state.categories
-                  .map(
-                    (cat) => `
+      .map(
+        (cat) => `
                   <button class="category-card" style="text-align:left;padding:0.6rem 0.75rem;display:flex;align-items:center;gap:0.5rem;font-size:0.85rem;${params.category === cat.slug ? "border-color:var(--accent);background:var(--accent-light);color:var(--accent)" : ""}" onclick="navigate('products',{category:'${cat.slug}'})">
                     ${renderCategoryIcon(cat.icon || "box", true)} ${cat.name} <span style="margin-left:auto;font-size:0.7rem;color:var(--text-muted)">${cat.product_count}</span>
                   </button>
                 `,
-                  )
-                  .join("")}
+      )
+      .join("")}
               </div>
             </div>
           </aside>
@@ -656,25 +658,24 @@ async function renderProductDetail() {
             </div>
             <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1.5rem">${p.description}</p>
             
-            ${
-              Object.keys(specs).length > 0
-                ? `
+            ${Object.keys(specs).length > 0
+      ? `
               <div class="product-specs">
                 <h3 style="font-weight:700;margin-bottom:1rem">Specifications</h3>
                 ${Object.entries(specs)
-                  .map(
-                    ([k, v]) => `
+        .map(
+          ([k, v]) => `
                   <div class="spec-row">
                     <span class="spec-key">${k.replace(/_/g, " ").toUpperCase()}</span>
                     <span class="spec-val">${v}</span>
                   </div>
                 `,
-                  )
-                  .join("")}
+        )
+        .join("")}
               </div>
             `
-                : ""
-            }
+      : ""
+    }
 
             <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem">
               <div class="stock-dot ${p.stock > 10 ? "in" : p.stock > 0 ? "low" : "out"}" style="width:10px;height:10px"></div>
@@ -695,9 +696,8 @@ async function renderProductDetail() {
           </div>
         </div>
 
-        ${
-          data.related?.length > 0
-            ? `
+        ${data.related?.length > 0
+      ? `
           <div style="margin-top:4rem">
             <h2 style="font-family:Syne;font-weight:800;font-size:1.5rem;margin-bottom:1.5rem">Related Products</h2>
             <div class="products-grid">
@@ -705,8 +705,8 @@ async function renderProductDetail() {
             </div>
           </div>
         `
-            : ""
-        }
+      : ""
+    }
       </div>
     </section>
   `;
@@ -827,18 +827,17 @@ function renderCartPage() {
     <section class="section">
       <div class="section-container">
         <h2 style="font-family:Syne;font-weight:800;font-size:2rem;margin-bottom:2rem">Shopping Cart</h2>
-        ${
-          !state.user
-            ? `<div class="empty-state"><h3>Please login to view your cart</h3><button class="btn btn-primary" onclick="openModal('loginModal')">Login</button></div>`
-            : state.cart.length === 0
-              ? `<div class="empty-state"><h3>Your cart is empty</h3><button class="btn btn-primary" onclick="navigate('products')">Shop Now</button></div>`
-              : `
+        ${!state.user
+      ? `<div class="empty-state"><h3>Please login to view your cart</h3><button class="btn btn-primary" onclick="openModal('loginModal')">Login</button></div>`
+      : state.cart.length === 0
+        ? `<div class="empty-state"><h3>Your cart is empty</h3><button class="btn btn-primary" onclick="navigate('products')">Shop Now</button></div>`
+        : `
         <div style="display:grid;grid-template-columns:1fr 380px;gap:2rem;align-items:start">
           <div>
             ${state.cart
-              .map((item) => {
-                const price = parseFloat(item.discount_price || item.price);
-                return `
+          .map((item) => {
+            const price = parseFloat(item.discount_price || item.price);
+            return `
                 <div class="order-card" style="display:flex;gap:1.5rem;align-items:center">
                   <img src="${item.image}" alt="${item.name}" style="width:100px;height:100px;object-fit:cover;border-radius:var(--radius)">
                   <div style="flex:1">
@@ -856,31 +855,31 @@ function renderCartPage() {
                   </div>
                 </div>
               `;
-              })
-              .join("")}
+          })
+          .join("")}
           </div>
           <div class="checkout-summary" style="position:sticky;top:88px">
             <h3 style="font-weight:800;font-size:1.2rem;margin-bottom:1.5rem">Order Summary</h3>
             ${(() => {
-              const subtotal = state.cart.reduce(
-                (s, i) =>
-                  s + parseFloat(i.discount_price || i.price) * i.quantity,
-                0,
-              );
-              const ship = subtotal > 100 ? 0 : 9.99;
-              const tax = subtotal * 0.1;
-              return `
+          const subtotal = state.cart.reduce(
+            (s, i) =>
+              s + parseFloat(i.discount_price || i.price) * i.quantity,
+            0,
+          );
+          const ship = subtotal > 100 ? 0 : 9.99;
+          const tax = subtotal * 0.1;
+          return `
                 <div class="cart-total-row"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div>
                 <div class="cart-total-row"><span>Shipping</span><span>${ship === 0 ? '<span style="color:var(--success)">Free</span>' : "$" + ship.toFixed(2)}</span></div>
                 <div class="cart-total-row"><span>Tax (10%)</span><span>$${tax.toFixed(2)}</span></div>
                 <div class="cart-total-row grand"><span>Total</span><span class="price">$${(subtotal + ship + tax).toFixed(2)}</span></div>
               `;
-            })()}
+        })()}
             <button class="btn btn-primary btn-block btn-lg" style="margin-top:1.5rem" onclick="navigate('checkout')">Proceed to Checkout</button>
             <button class="btn btn-outline btn-block" style="margin-top:0.75rem" onclick="navigate('products')">Continue Shopping</button>
           </div>
         </div>`
-        }
+    }
       </div>
     </section>
   `;
@@ -994,15 +993,15 @@ function renderCheckout() {
             <div class="checkout-summary" style="position:sticky;top:88px">
               <h3 style="font-weight:800;font-size:1.2rem;margin-bottom:1.5rem">Order Summary</h3>
               ${state.cart
-                .map((item) => {
-                  const price = parseFloat(item.discount_price || item.price);
-                  return `<div style="display:flex;gap:0.75rem;margin-bottom:1rem;align-items:center">
+      .map((item) => {
+        const price = parseFloat(item.discount_price || item.price);
+        return `<div style="display:flex;gap:0.75rem;margin-bottom:1rem;align-items:center">
                   <img src="${item.image}" style="width:50px;height:50px;object-fit:cover;border-radius:var(--radius-sm)">
                   <div style="flex:1;font-size:0.85rem;font-weight:600">${item.name.substring(0, 35)}...</div>
                   <div style="font-weight:700;font-size:0.9rem">$${(price * item.quantity).toFixed(2)}</div>
                 </div>`;
-                })
-                .join("")}
+      })
+      .join("")}
               <div class="divider"></div>
               <div class="cart-total-row"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div>
               <div class="cart-total-row"><span>Shipping</span><span>${ship === 0 ? '<span style="color:var(--success)">Free</span>' : "$" + ship.toFixed(2)}</span></div>
@@ -1293,20 +1292,20 @@ function openCompare() {
           <tr><td class="spec-name">Price</td>${state.compareList.map((p) => `<td style="color:var(--accent);font-weight:700">$${parseFloat(p.discount_price || p.price).toFixed(2)}</td>`).join("")}</tr>
           <tr><td class="spec-name">Stock</td>${state.compareList.map((p) => `<td>${p.stock}</td>`).join("")}</tr>
           ${specs
-            .map(
-              (spec) =>
-                `<tr><td class="spec-name">${spec.replace(/_/g, " ").toUpperCase()}</td>${state.compareList
-                  .map((p) => {
-                    const s = p.specs
-                      ? typeof p.specs === "string"
-                        ? JSON.parse(p.specs)
-                        : p.specs
-                      : {};
-                    return `<td>${s[spec] || "—"}</td>`;
-                  })
-                  .join("")}</tr>`,
-            )
-            .join("")}
+      .map(
+        (spec) =>
+          `<tr><td class="spec-name">${spec.replace(/_/g, " ").toUpperCase()}</td>${state.compareList
+            .map((p) => {
+              const s = p.specs
+                ? typeof p.specs === "string"
+                  ? JSON.parse(p.specs)
+                  : p.specs
+                : {};
+              return `<td>${s[spec] || "—"}</td>`;
+            })
+            .join("")}</tr>`,
+      )
+      .join("")}
         </tbody>
       </table>
     </div>
@@ -1372,61 +1371,61 @@ async function renderAdmin() {
         <h1 style="font-family:Syne;font-weight:800;font-size:1.8rem;margin-bottom:2rem">Dashboard Overview</h1>
         <div class="stat-cards">
           ${[
-            {
-              label: "Total Revenue",
-              value: "$" + parseFloat(s.revenue).toFixed(2),
-              icon: "dollar-sign",
-              color: "green",
-            },
-            {
-              label: "Total Orders",
-              value: s.orders,
-              icon: "package",
-              color: "blue",
-            },
-            {
-              label: "Total Users",
-              value: s.users,
-              icon: "users",
-              color: "purple",
-            },
-            {
-              label: "Products",
-              value: s.products,
-              icon: "box",
-              color: "orange",
-            },
-            {
-              label: "Pending Orders",
-              value: s.pendingOrders,
-              icon: "clock",
-              color: "orange",
-            },
-            {
-              label: "Low Stock",
-              value: s.lowStock,
-              icon: "alert-triangle",
-              color: "orange",
-            },
-          ]
-            .map(
-              (sc) => `
+      {
+        label: "Total Revenue",
+        value: "$" + parseFloat(s.revenue).toFixed(2),
+        icon: "dollar-sign",
+        color: "green",
+      },
+      {
+        label: "Total Orders",
+        value: s.orders,
+        icon: "package",
+        color: "blue",
+      },
+      {
+        label: "Total Users",
+        value: s.users,
+        icon: "users",
+        color: "purple",
+      },
+      {
+        label: "Products",
+        value: s.products,
+        icon: "box",
+        color: "orange",
+      },
+      {
+        label: "Pending Orders",
+        value: s.pendingOrders,
+        icon: "clock",
+        color: "orange",
+      },
+      {
+        label: "Low Stock",
+        value: s.lowStock,
+        icon: "alert-triangle",
+        color: "orange",
+      },
+    ]
+      .map(
+        (sc) => `
             <div class="stat-card">
               <div class="stat-icon ${sc.color}">${getSVG(sc.icon)}</div>
               <div class="stat-value">${sc.value}</div>
               <div class="stat-label">${sc.label}</div>
             </div>
           `,
-            )
-            .join("")}
+      )
+      .join("")}
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem">
           <div class="table-wrap" style="padding:1.5rem">
             <h3 style="font-weight:700;margin-bottom:1rem">Top Products</h3>
             ${data.topProducts
-              .map(
-                (p) => `
+      .map(
+        (p) => `
               <div style="display:flex;align-items:center;gap:0.75rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
                 <img src="${p.image}" style="width:40px;height:40px;object-fit:cover;border-radius:var(--radius-sm)">
                 <div style="flex:1">
@@ -1436,21 +1435,21 @@ async function renderAdmin() {
                 <div style="font-weight:700;color:var(--success)">$${parseFloat(p.revenue).toFixed(0)}</div>
               </div>
             `,
-              )
-              .join("")}
+      )
+      .join("")}
           </div>
           <div class="table-wrap" style="padding:1.5rem">
             <h3 style="font-weight:700;margin-bottom:1rem">Order Status</h3>
             ${data.statusBreakdown
-              .map(
-                (s) => `
+      .map(
+        (s) => `
               <div style="display:flex;align-items:center;justify-content:space-between;padding:0.75rem 0;border-bottom:1px solid var(--border)">
                 <span class="order-status status-${s.status}">${s.status}</span>
                 <strong>${s.count}</strong>
               </div>
             `,
-              )
-              .join("")}
+      )
+      .join("")}
           </div>
         </div>
 
@@ -1463,8 +1462,8 @@ async function renderAdmin() {
             <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th><th>Date</th></tr></thead>
             <tbody>
               ${data.recentOrders
-                .map(
-                  (o) => `
+      .map(
+        (o) => `
                 <tr>
                   <td>#${o.order_number}</td>
                   <td>${o.user_name}</td>
@@ -1473,8 +1472,8 @@ async function renderAdmin() {
                   <td style="color:var(--text-muted);font-size:0.8rem">${new Date(o.created_at).toLocaleDateString()}</td>
                 </tr>
               `,
-                )
-                .join("")}
+      )
+      .join("")}
             </tbody>
           </table>
         </div>
@@ -1517,8 +1516,8 @@ async function renderAdminProducts() {
             <thead><tr><th>Image</th><th>Name</th><th>Brand</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>
               ${data.products
-                ?.map(
-                  (p) => `
+      ?.map(
+        (p) => `
                 <tr>
                   <td><img src="${p.image}"></td>
                   <td style="font-weight:600">${p.name.substring(0, 35)}...</td>
@@ -1534,8 +1533,8 @@ async function renderAdminProducts() {
                   </td>
                 </tr>
               `,
-                )
-                .join("")}
+      )
+      .join("")}
             </tbody>
           </table>
         </div>
@@ -1562,7 +1561,7 @@ async function deleteProduct(id) {
 
 function openAddProductModal() {
   document.getElementById("addProductForm").reset?.();
-  
+
   // Dynamically populate categories dropdown in Create form
   const select = document.querySelector("#addProductForm select[name='pcat']");
   if (select) {
@@ -1570,7 +1569,7 @@ function openAddProductModal() {
       .map((c) => `<option value="${c.id}">${c.name}</option>`)
       .join("");
   }
-  
+
   openModal("addProductModal");
 }
 
@@ -1618,12 +1617,12 @@ async function openEditProductModal(
   m.querySelector("#epImage").value = image;
   m.querySelector("#epBrand").value = brand;
   m.querySelector("#epStatus").value = status;
-  
+
   // Reset other fields first
   m.querySelector("#epShort").value = "";
   m.querySelector("#epDesc").value = "";
   m.querySelector("#epFeatured").checked = false;
-  
+
   // Populate category options
   const select = m.querySelector("#epCategory");
   if (select) {
@@ -1632,9 +1631,9 @@ async function openEditProductModal(
       .join("");
     select.value = cat || "";
   }
-  
+
   openModal("editProductModal");
-  
+
   // Fetch detailed product info to populate descriptions and category/featured status accurately
   try {
     const res = await API.get(`/api/products/id/${id}`);
@@ -1691,8 +1690,8 @@ async function renderAdminUsers() {
             <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Joined</th><th>Actions</th></tr></thead>
             <tbody>
               ${data.users
-                ?.map(
-                  (u) => `
+      ?.map(
+        (u) => `
                 <tr>
                   <td style="font-weight:600">${u.name}</td>
                   <td>${u.email}</td>
@@ -1704,8 +1703,8 @@ async function renderAdminUsers() {
                   </td>
                 </tr>
               `,
-                )
-                .join("")}
+      )
+      .join("")}
             </tbody>
           </table>
         </div>
@@ -1745,8 +1744,8 @@ async function renderAdminOrders() {
             <thead><tr><th>Order #</th><th>Customer</th><th>Total</th><th>Status</th><th>Payment</th><th>Date</th><th>Actions</th></tr></thead>
             <tbody>
               ${data.orders
-                ?.map(
-                  (o) => `
+      ?.map(
+        (o) => `
                 <tr>
                   <td style="font-weight:700">#${o.order_number}</td>
                   <td>${o.user_name}</td>
@@ -1761,8 +1760,8 @@ async function renderAdminOrders() {
                   </td>
                 </tr>
               `,
-                )
-                .join("")}
+      )
+      .join("")}
             </tbody>
           </table>
         </div>
@@ -1783,13 +1782,13 @@ async function renderAdminCategories() {
   if (!state.user || state.user.role !== "admin") return;
   const main = document.getElementById("main");
   main.innerHTML = `<div style="padding-top:72px"><div class="loading-spinner"></div></div>`;
-  
+
   // Reload categories from backend to get fresh counts
   const data = await API.get("/api/products/meta/categories");
   if (data.success) {
     state.categories = data.categories;
   }
-  
+
   main.innerHTML = `
     <div style="padding-top:72px;display:grid;grid-template-columns:240px 1fr;min-height:100vh">
       ${renderAdminSidebar()}
@@ -1811,8 +1810,8 @@ async function renderAdminCategories() {
             </thead>
             <tbody>
               ${state.categories
-                ?.map(
-                  (c) => `
+      ?.map(
+        (c) => `
                 <tr>
                   <td><span style="font-size:1.2rem">${renderCategoryIcon(c.icon, true)}</span></td>
                   <td style="font-weight:600">${c.name}</td>
@@ -1826,8 +1825,8 @@ async function renderAdminCategories() {
                   </td>
                 </tr>
               `,
-                )
-                .join("")}
+      )
+      .join("")}
             </tbody>
           </table>
         </div>
@@ -1848,11 +1847,11 @@ async function updateCategory() {
   const id = document.getElementById("ecId").value;
   const name = document.getElementById("ecName").value;
   const icon = document.getElementById("ecIcon").value;
-  
+
   showLoading("updateCategoryBtn", "Updating...");
   const data = await API.put(`/api/products/meta/categories/${id}`, { name, icon });
   hideLoading("updateCategoryBtn", "Update Category");
-  
+
   if (data.success) {
     showToast("Category updated!", "success");
     closeModal("editCategoryModal");
@@ -1871,11 +1870,11 @@ function openAddCategoryModal() {
 async function addCategory() {
   const name = document.getElementById("catName").value;
   const icon = document.getElementById("catIcon").value;
-  
+
   showLoading("saveCategoryBtn", "Saving...");
   const data = await API.post("/api/products/meta/categories", { name, icon });
   hideLoading("saveCategoryBtn", "Save Category");
-  
+
   if (data.success) {
     showToast("Category created!", "success");
     closeModal("addCategoryModal");
@@ -1913,11 +1912,11 @@ function renderAbout() {
         <p style="font-size:1.15rem;color:var(--text-secondary);line-height:1.9;margin-bottom:3rem">We are the leading computer and accessories store, dedicated to bringing the latest technology to enthusiasts and professionals alike. Founded in 2020, we've served over 50,000 happy customers worldwide.</p>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2rem">
           ${["2020|Founded", "50K+|Happy Customers", "500+|Products"]
-            .map((s) => {
-              const [v, l] = s.split("|");
-              return `<div class="stat-card"><div style="font-family:Syne;font-size:2.5rem;font-weight:800;color:var(--accent)">${v}</div><div style="color:var(--text-muted)">${l}</div></div>`;
-            })
-            .join("")}
+      .map((s) => {
+        const [v, l] = s.split("|");
+        return `<div class="stat-card"><div style="font-family:Syne;font-size:2.5rem;font-weight:800;color:var(--accent)">${v}</div><div style="color:var(--text-muted)">${l}</div></div>`;
+      })
+      .join("")}
         </div>
       </div>
     </section>
@@ -1932,47 +1931,47 @@ function renderServices() {
         <h1 style="font-family:Syne;font-size:2.5rem;font-weight:800;margin-bottom:3rem;text-align:center">Our <span style="color:var(--accent)">Services</span></h1>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2rem">
           ${[
-            [
-              "PC Building",
-              "We custom-build PCs tailored to your budget and needs.",
-              "cpu",
-            ],
-            [
-              "Warranty Support",
-              "12-month warranty on all products with hassle-free claims.",
-              "shield",
-            ],
-            [
-              "Tech Consultation",
-              "Expert advice to help you choose the right components.",
-              "headphones",
-            ],
-            [
-              "Fast Delivery",
-              "Same-day delivery available in select areas.",
-              "truck",
-            ],
-            [
-              "Trade-In Program",
-              "Trade in your old gear for store credit.",
-              "refresh",
-            ],
-            [
-              "Installation Services",
-              "Professional installation of components and software.",
-              "tool",
-            ],
-          ]
-            .map(
-              ([t, d, i]) => `
+      [
+        "PC Building",
+        "We custom-build PCs tailored to your budget and needs.",
+        "cpu",
+      ],
+      [
+        "Warranty Support",
+        "12-month warranty on all products with hassle-free claims.",
+        "shield",
+      ],
+      [
+        "Tech Consultation",
+        "Expert advice to help you choose the right components.",
+        "headphones",
+      ],
+      [
+        "Fast Delivery",
+        "Same-day delivery available in select areas.",
+        "truck",
+      ],
+      [
+        "Trade-In Program",
+        "Trade in your old gear for store credit.",
+        "refresh",
+      ],
+      [
+        "Installation Services",
+        "Professional installation of components and software.",
+        "tool",
+      ],
+    ]
+      .map(
+        ([t, d, i]) => `
             <div class="stat-card">
               <div class="category-icon" style="margin-bottom:1rem">${getSVG(i)}</div>
               <h3 style="font-weight:700;margin-bottom:0.5rem">${t}</h3>
               <p style="color:var(--text-muted);font-size:0.875rem;line-height:1.7">${d}</p>
             </div>
           `,
-            )
-            .join("")}
+      )
+      .join("")}
         </div>
       </div>
     </section>
@@ -1997,20 +1996,20 @@ function renderContact() {
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem">
           ${[
-            ["<i class=\"fa-solid fa-envelope\"></i>", "Email", "support@techstore.com"],
-            ["<i class=\"fa-solid fa-phone\"></i>", "Phone", "+1 800 TECH"],
-            ["<i class=\"fa-solid fa-location-dot\"></i>", "Address", "123 Tech St, Silicon Valley"],
-          ]
-            .map(
-              ([e, l, v]) => `
+      ["<i class=\"fa-solid fa-envelope\"></i>", "Email", "support@techstore.com"],
+      ["<i class=\"fa-solid fa-phone\"></i>", "Phone", "+1 800 TECH"],
+      ["<i class=\"fa-solid fa-location-dot\"></i>", "Address", "123 Tech St, Silicon Valley"],
+    ]
+      .map(
+        ([e, l, v]) => `
             <div class="stat-card" style="text-align:center">
               <div style="font-size:1.6rem;margin-bottom:0.75rem;width:56px;height:56px;border-radius:12px;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-left:auto;margin-right:auto">${e}</div>
               <div style="font-weight:700">${l}</div>
               <div style="font-size:0.8rem;color:var(--text-muted)">${v}</div>
             </div>
           `,
-            )
-            .join("")}
+      )
+      .join("")}
         </div>
       </div>
     </section>
@@ -2058,7 +2057,7 @@ function renderProfile() {
 function previewAvatar(input) {
   if (input.files && input.files[0]) {
     const reader = new FileReader();
-    reader.onload = function(e) {
+    reader.onload = function (e) {
       const container = input.parentElement;
       const labelHtml = `<label for="profAvatar" style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.6);color:white;font-size:0.7rem;text-align:center;padding:2px 0;cursor:pointer;">Edit</label>`;
       container.innerHTML = `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;">` + labelHtml;
@@ -2073,7 +2072,7 @@ async function updateProfile() {
   const phone = document.getElementById("profPhone").value;
   const address = document.getElementById("profAddress").value;
   const avatarFile = document.getElementById("profAvatar").files[0];
-  
+
   const formData = new FormData();
   formData.append("name", name);
   formData.append("phone", phone);
@@ -2083,7 +2082,7 @@ async function updateProfile() {
   showLoading("saveProfileBtn", "Saving...");
   const data = await API.put("/api/auth/profile", formData);
   hideLoading("saveProfileBtn", "Save Changes");
-  
+
   if (data.success) {
     state.user = data.user;
     showToast("Profile updated!", "success");
@@ -2196,16 +2195,16 @@ function confirmAction(title, text, onConfirm) {
   document.getElementById("confirmModalTitle").textContent = title;
   document.getElementById("confirmModalText").textContent = text;
   const btn = document.getElementById("confirmModalBtn");
-  
+
   // Remove old listeners by replacing the node
   const newBtn = btn.cloneNode(true);
   btn.parentNode.replaceChild(newBtn, btn);
-  
+
   newBtn.addEventListener("click", () => {
     closeModal("confirmModal");
     if (typeof onConfirm === "function") onConfirm();
   });
-  
+
   openModal("confirmModal");
 }
 
