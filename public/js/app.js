@@ -1,6 +1,7 @@
 // ===== TechStore SPA JavaScript =====
 
-const API_BASE = window.location.port === "3000" || window.location.port === "" && window.location.hostname === "localhost" ? "" : "http://localhost:3000";
+// const API_BASE = window.location.port === "3000" || window.location.port === "" && window.location.hostname === "localhost" ? "" : "http://localhost:3000";
+const API_BASE = "";
 
 const API = {
   async request(url, options = {}) {
